@@ -1,0 +1,22 @@
+# The main job for dbx_dab_demo_aug_2025.
+# This job runs dbx_dab_demo_aug_2025_pipeline on a schedule.
+resources:
+  jobs:
+    dbx_dab_demo_aug_2025_job:
+      name: dbx_dab_demo_aug_2025_job
+
+      trigger:
+        # Run this job every day, exactly one day from the last run; see https://docs.databricks.com/api/workspace/jobs/create#trigger
+        periodic:
+          interval: 1
+          unit: DAYS
+
+      #email_notifications:
+      #  on_failure:
+      #    - your_email@example.com
+
+      tasks:
+
+        - task_key: refresh_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.dbx_dab_demo_aug_2025_pipeline.id}

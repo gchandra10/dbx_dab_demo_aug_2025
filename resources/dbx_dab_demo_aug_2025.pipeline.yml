@@ -1,0 +1,14 @@
+# The main pipeline for dbx_dab_demo_aug_2025
+resources:
+  pipelines:
+    dbx_dab_demo_aug_2025_pipeline:
+      name: dbx_dab_demo_aug_2025_pipeline
+      catalog: gannychan
+      schema: dbx_dab_demo_aug_2025_${bundle.target}
+      serverless: true
+      libraries:
+        - notebook:
+            path: ../src/dlt_pipeline.ipynb
+
+      configuration:
+        bundle.sourcePath: ${workspace.file_path}/src
